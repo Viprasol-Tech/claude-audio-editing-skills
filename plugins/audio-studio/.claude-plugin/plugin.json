@@ -1,0 +1,31 @@
+{
+  "name": "audio-studio",
+  "displayName": "Audio Studio",
+  "version": "1.0.0",
+  "description": "Claude Code skills for local, free audio post-production with ffmpeg: voice clean-up (high-pass, afftdn/RNNoise, de-ess, compression, pause trimming), two-pass loudness to Apple Podcasts, ACX, EBU R128 and ATSC targets, Whisper transcripts and captions, multitrack interview mixing with ducking, audiobook mastering for ACX, and podcast packaging with chapters.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-audio-editing-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-audio-editing-skills",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "audio-editing",
+    "podcast",
+    "podcasting",
+    "ffmpeg",
+    "loudness",
+    "lufs",
+    "noise-reduction",
+    "whisper",
+    "transcription",
+    "captions",
+    "audiobook",
+    "acx",
+    "voiceover",
+    "claude-code-skills"
+  ]
+}

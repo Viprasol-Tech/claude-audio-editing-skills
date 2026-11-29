@@ -1,0 +1,26 @@
+{
+  "name": "claude-audio-editing-skills",
+  "description": "Free Claude Code skills for local audio post-production: podcast clean-up, loudness for every platform, transcripts and captions, multitrack interviews, audiobooks for ACX and podcast publishing, all with ffmpeg.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "audio-studio",
+      "source": "./plugins/audio-studio",
+      "description": "6 skills: podcast-cleanup, loudness-delivery, transcripts-captions, interview-multitrack, audiobook-acx and podcast-publishing, with a tested ffmpeg loudness checker and voice clean-up chain.",
+      "category": "productivity",
+      "tags": [
+        "audio",
+        "podcast",
+        "ffmpeg",
+        "loudness",
+        "whisper",
+        "audiobook",
+        "acx",
+        "voiceover"
+      ]
+    }
+  ]
+}
