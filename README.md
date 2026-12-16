@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Audio Editing Skills: Claude Code skills for podcast and voice audio with ffmpeg." width="100%">
 
-### Claude Code skills for podcast, voiceover and audiobook audio
+# Claude Audio Editing Skills: Podcasts, Voiceovers and Audiobooks
+
+Claude Code skills for podcast, voiceover and audiobook audio.
 
 **Voice clean-up · loudness for every platform · transcripts and captions · multitrack interviews · ACX audiobooks · publishing with chapters**<br>
 Studio-grade spoken audio from free, local tools: ffmpeg and Whisper, no subscriptions.
@@ -13,7 +15,7 @@ Studio-grade spoken audio from free, local tools: ffmpeg and Whisper, no subscri
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-audio-editing-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-audio-editing-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -62,7 +64,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`)
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-audio-editing-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`)
 
 ```bash
 git clone https://github.com/Viprasol-Tech/claude-audio-editing-skills
@@ -106,6 +116,30 @@ wrote zoom_clean.wav; next: python ".../loudness-delivery/scripts/loudness_check
 ```
 
 It never overwrites the input file; an existing output needs `--force`.
+
+## ❓ Questions people ask
+
+### Why does Audible ACX reject my audiobook for levels or noise floor?
+
+ACX checks every file against fixed limits, as of November 2026. RMS must be -23 dB to -18 dB, peaks -3 dB or lower, and noise floor -60 dB or lower. Files must be MP3, 192 kbps or higher, constant bitrate, 44.1 kHz. ACX's own analysis decides, so re-check its help page in a browser.
+[More on this](plugins/audio-studio/skills/audiobook-acx/SKILL.md)
+
+### Why does ffmpeg loudnorm switch to dynamic mode in my two-pass linear normalisation?
+
+FFmpeg loudnorm silently switches to dynamic mode in three cases. The gain needed would push peaks over the ceiling, the measured LRA is above the `LRA` you pass, or `measured_LRA` is 0, which is read as not measured. Compress or limit first, or raise `LRA` in pass 2.
+[More on this](plugins/audio-studio/skills/loudness-delivery/SKILL.md)
+
+### Is there an official -14 LUFS loudness target for Spotify podcasts or YouTube?
+
+No. Neither Spotify nor YouTube publishes a podcast loudness target, and the Spotify figures are written for music. For music, Spotify plays at -14 LUFS on Normal, -11 Loud and -19 Quiet. YouTube normalises playback with no official LUFS figure. This was checked in November 2026.
+[More on this](plugins/audio-studio/skills/loudness-delivery/SKILL.md)
+
+### How many chapters does Apple Podcasts want in a podcast episode?
+
+For episodes over 10 minutes, Apple's guidance is at least three chapters and at most about 6 per hour. Each chapter should be at least 2 minutes, with short titles under five words and under 45 characters. Apple can also generate chapters automatically for English shows with a transcript, on iOS 26.2 and later.
+[More on this](plugins/audio-studio/skills/podcast-publishing/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
